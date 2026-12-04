@@ -4,7 +4,7 @@ import { formatDateItalian, formatDayNameItalian, getShiftLabel } from '../utils
 import { AttendanceQrCode } from './AttendanceQrCode';
 import { ShieldCheck } from 'lucide-react';
 
-export const DEFAULT_UNITO_LOGO = '/logo_unito_vet.png';
+export const DEFAULT_UNITO_LOGO = './logo_unito_vet.png';
 
 interface PrintableRegisterProps {
   records: BookingRecord[];

@@ -114,14 +114,18 @@ export default function App() {
       const saved = localStorage.getItem('unito_register_template_settings');
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (parsed.logoUrl && parsed.logoUrl !== '/logo_unito_vet.svg') {
+        if (
+          parsed.logoUrl &&
+          parsed.logoUrl !== '/logo_unito_vet.svg' &&
+          parsed.logoUrl !== '/logo_unito_vet.png'
+        ) {
           return parsed.logoUrl;
         }
       }
     } catch {
       // ignore
     }
-    return '/logo_unito_vet.png';
+    return './logo_unito_vet.png';
   }, []);
 
   // Standalone Mobile Screen (e.g. Scanned via QR Code on Smartphone by Tutor)

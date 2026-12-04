@@ -36,7 +36,7 @@ const DEFAULT_TEMPLATE_SETTINGS: RegisterTemplateSettings = {
   documentTitle: 'REGISTRO PRESENZE TIROCINI INTERNI',
   protocolNumber: '',
   academicYear: '2025/2026',
-  logoUrl: '/logo_unito_vet.png',
+  logoUrl: './logo_unito_vet.png',
   logoHeight: 80,
   showLogo: true,
   footerNotes:
@@ -108,8 +108,8 @@ export const RegisterGenerator: React.FC<RegisterGeneratorProps> = ({ records })
       const saved = localStorage.getItem(SETTINGS_STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (parsed.logoUrl === '/logo_unito_vet.svg') {
-          parsed.logoUrl = '/logo_unito_vet.png';
+        if (parsed.logoUrl === '/logo_unito_vet.svg' || parsed.logoUrl === '/logo_unito_vet.png') {
+          parsed.logoUrl = './logo_unito_vet.png';
         }
         return { ...DEFAULT_TEMPLATE_SETTINGS, ...parsed };
       }
@@ -384,6 +384,7 @@ export const RegisterGenerator: React.FC<RegisterGeneratorProps> = ({ records })
             <html lang="it">
               <head>
                 <meta charset="utf-8">
+                <base href="${window.location.href}">
                 <title>${computedRegisterFileName}</title>
                 <script src="https://cdn.tailwindcss.com"></script>
                 <style>
@@ -986,14 +987,14 @@ export const RegisterGenerator: React.FC<RegisterGeneratorProps> = ({ records })
                     <div className="flex items-center gap-3 p-2 bg-stone-50 dark:bg-stone-800/80 rounded-lg border border-stone-200 dark:border-stone-700">
                       <div className="bg-white p-1 rounded border border-stone-200 dark:border-stone-700 flex items-center justify-center min-w-[80px] h-[50px]">
                         <img
-                          src={templateSettings.logoUrl || '/logo_unito_vet.png'}
+                          src={templateSettings.logoUrl || './logo_unito_vet.png'}
                           alt="Anteprima Logo"
                           className="max-h-[44px] max-w-[120px] object-contain"
                         />
                       </div>
                       <div className="text-xs text-stone-600 dark:text-stone-300 flex-1">
                         <span className="font-bold block">
-                          {templateSettings.logoUrl === '/logo_unito_vet.png' || !templateSettings.logoUrl
+                          {templateSettings.logoUrl === './logo_unito_vet.png' || templateSettings.logoUrl === '/logo_unito_vet.png' || !templateSettings.logoUrl
                             ? 'Logo Ufficiale UniTO / DSV'
                             : 'Logo Personalizzato Caricato'}
                         </span>
@@ -1042,11 +1043,11 @@ export const RegisterGenerator: React.FC<RegisterGeneratorProps> = ({ records })
                         <span>Sostituisci Logo</span>
                       </label>
 
-                      {templateSettings.logoUrl !== '/logo_unito_vet.png' && (
+                      {templateSettings.logoUrl !== './logo_unito_vet.png' && templateSettings.logoUrl !== '/logo_unito_vet.png' && (
                         <button
                           type="button"
                           onClick={() =>
-                            setTemplateSettings({ ...templateSettings, logoUrl: '/logo_unito_vet.png' })
+                            setTemplateSettings({ ...templateSettings, logoUrl: './logo_unito_vet.png' })
                           }
                           className="px-2.5 py-1.5 text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/60 hover:bg-rose-100 dark:hover:bg-rose-900 border border-rose-200 dark:border-rose-800 rounded-lg text-xs font-bold transition-colors flex items-center gap-1 cursor-pointer"
                           title="Ripristina Logo Ufficiale UniTO"
