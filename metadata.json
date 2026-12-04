@@ -1,0 +1,6 @@
+{
+  "name": "Report Manager",
+  "description": "Gestione report e creazione registri di tirocinio con analisi statistiche e tracciamento presenze.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
